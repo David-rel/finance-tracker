@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Financial Tracker
+
+A full-featured Next.js application for tracking personal finances, expenses, income, projects, and bank accounts.
+
+## Features
+
+- **Dashboard**: Get an overview of your financial situation at a glance
+- **Expense Tracking**: Record and categorize your expenses
+- **Income Tracking**: Keep track of all your income sources
+- **Project Management**: Group income and expenses by projects with budget tracking
+- **Bank Account Management**: Track your bank account balances
+- **PostgreSQL Database**: All data is stored in a PostgreSQL database
+
+## Tech Stack
+
+- **Frontend**: Next.js with TypeScript and Tailwind CSS
+- **Backend**: Next.js API routes
+- **Database**: PostgreSQL (using Neon.tech)
+- **Libraries**: pg for PostgreSQL connection
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js (v18 or higher recommended)
+- npm or yarn
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Set up environment variables:
+   Create a `.env.local` file with your PostgreSQL database connection details:
+
+```
+DATABASE_URL=postgresql://username:password@hostname/database?sslmode=require
+PGHOST=hostname
+PGUSER=username
+PGDATABASE=database
+PGPASSWORD=password
+```
+
+### Running the Application
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit `http://localhost:3000` to see the application running.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Database Initialization
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The database tables will be automatically created when you first load the application. The required tables include:
 
-## Learn More
+- expenses
+- incomes
+- projects
+- bank_accounts
 
-To learn more about Next.js, take a look at the following resources:
+## Usage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Start by adding your bank accounts
+2. Create projects to track related expenses and income
+3. Record your expenses and income
+4. View your financial summary on the dashboard
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](https://choosealicense.com/licenses/mit/)

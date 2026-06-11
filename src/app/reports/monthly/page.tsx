@@ -59,14 +59,14 @@ function MonthlyReportContent() {
     setYear(Number(e.target.value));
   };
 
-  const downloadExcel = async () => {
+  const downloadReport = async () => {
     try {
       const response = await fetch(
         `/api/reports/monthly/excel?month=${month}&year=${year}`
       );
 
       if (!response.ok) {
-        throw new Error("Failed to generate Excel report");
+        throw new Error("Failed to generate CSV report");
       }
 
       const blob = await response.blob();
@@ -74,13 +74,13 @@ function MonthlyReportContent() {
       const a = document.createElement("a");
       a.style.display = "none";
       a.href = url;
-      a.download = `Financial_Report_${year}_${month}.xlsx`;
+      a.download = `Financial_Report_${year}_${month}.csv`;
       document.body.appendChild(a);
       a.click();
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      console.error("Error downloading Excel report:", err);
-      alert("Failed to download Excel report");
+      console.error("Error downloading CSV report:", err);
+      alert("Failed to download CSV report");
     }
   };
 
@@ -168,10 +168,10 @@ function MonthlyReportContent() {
           </div>
 
           <button
-            onClick={downloadExcel}
+            onClick={downloadReport}
             className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
           >
-            Download Excel
+            Download CSV
           </button>
         </div>
       </div>

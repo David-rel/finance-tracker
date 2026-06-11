@@ -9,11 +9,10 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "15.5.3",
+    "next": "^15.5.19",
     "pg": "^8.16.3",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "xlsx": "^0.18.5"
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -23,8 +22,17 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.3",
+    "eslint-config-next": "^15.5.19",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "js-yaml": "4.2.0",
+    "tar": "7.5.16",
+    "minimatch": "10.2.5",
+    "flatted": "3.4.2",
+    "picomatch": "4.0.4",
+    "ajv": "6.14.0",
+    "postcss": "8.5.15"
   }
 }

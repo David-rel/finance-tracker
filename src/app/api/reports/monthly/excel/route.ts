@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { query } from "@/lib/db";
-import * as XLSX from "xlsx";
 
-// GET - Generate Excel report for monthly data
+// GET - Generate CSV report for monthly data
 export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
@@ -141,45 +140,23 @@ export async function GET(request: Request) {
       { Item: "Net Cash Flow", Amount: netCashFlow.toFixed(2) },
     ];
 
-    // Create workbook
-    const wb = XLSX.utils.book_new();
+    const csv = [
+      sectionToCsv("Summary", summary),
+      sectionToCsv("Expenses", expenses),
+      sectionToCsv("Project Funding", projectFunding),
+      sectionToCsv("Income", incomes),
+      sectionToCsv("Expenses by Category", expensesByCategory),
+      sectionToCsv("Income by Source", incomesBySource),
+    ].join("\n\n");
 
-    // Add worksheets
-    const summaryWS = XLSX.utils.json_to_sheet(summary);
-    XLSX.utils.book_append_sheet(wb, summaryWS, "Summary");
-
-    const expensesWS = XLSX.utils.json_to_sheet(expenses);
-    XLSX.utils.book_append_sheet(wb, expensesWS, "Expenses");
-
-    const projectFundingWS = XLSX.utils.json_to_sheet(projectFunding);
-    XLSX.utils.book_append_sheet(wb, projectFundingWS, "Project Funding");
-
-    const incomesWS = XLSX.utils.json_to_sheet(incomes);
-    XLSX.utils.book_append_sheet(wb, incomesWS, "Income");
-
-    const expensesByCategoryWS = XLSX.utils.json_to_sheet(expensesByCategory);
-    XLSX.utils.book_append_sheet(
-      wb,
-      expensesByCategoryWS,
-      "Expenses by Category"
-    );
-
-    const incomesBySourceWS = XLSX.utils.json_to_sheet(incomesBySource);
-    XLSX.utils.book_append_sheet(wb, incomesBySourceWS, "Income by Source");
-
-    // Generate Excel file
-    const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "buffer" });
-
-    // Return Excel file
-    return new Response(excelBuffer, {
+    return new Response(csv, {
       headers: {
-        "Content-Type":
-          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        "Content-Disposition": `attachment; filename="Financial_Report_${year}_${month}.xlsx"`,
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": `attachment; filename="Financial_Report_${year}_${month}.csv"`,
       },
     });
   } catch (error) {
-    console.error("Error generating Excel report:", error);
+    console.error("Error generating CSV report:", error);
     return NextResponse.json(
       { error: "Failed to generate Excel report" },
       { status: 500 }
@@ -190,4 +167,26 @@ export async function GET(request: Request) {
 function formatDate(dateStr: string): string {
   const date = new Date(dateStr);
   return date.toLocaleDateString();
+}
+
+function sectionToCsv(title: string, rows: Record<string, unknown>[]): string {
+  if (rows.length === 0) {
+    return `${csvEscape(title)}\n`;
+  }
+
+  const headers = Object.keys(rows[0]);
+  const lines = [
+    csvEscape(title),
+    headers.map(csvEscape).join(","),
+    ...rows.map((row) =>
+      headers.map((header) => csvEscape(row[header])).join(",")
+    ),
+  ];
+
+  return lines.join("\n");
+}
+
+function csvEscape(value: unknown): string {
+  const text = value == null ? "" : String(value);
+  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
